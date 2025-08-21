@@ -9,39 +9,51 @@ const flightSchedulesController = new FlightSchedulesController(client);
 `FlightSchedulesController`
 
 
-# Flight Schedules
+# Get Flight Schedules
+
+Retrieve flight schedule information for a specific airport
 
 ```ts
-async flightSchedules(
+async getFlightSchedules(
   iataCode: string,
-  type: string,
+  type: TypeEnum,
+  limit?: number,
+  offset?: number,
   requestOptions?: RequestOptions
-): Promise<ApiResponse<M200OKFlightSchedules>>
+): Promise<ApiResponse<FlightScheduleResponse>>
 ```
 
 ## Parameters
 
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `iataCode` | `string` | Query, Required | [Required] The IATA code of the airport you'd like to request data from. Example: JFK,DXB. |
-| `type` | `string` | Query, Required | [Required] Airport schedule type. Available values: departure or arrival. |
+| `iataCode` | `string` | Template, Required | [Required] The IATA code of the airport you'd like to request data from. Example: JFK,DXB. |
+| `type` | [`TypeEnum`](../../doc/models/type-enum.md) | Template, Required | [Required] Airport schedule type. Available values: departure or arrival. |
+| `limit` | `number \| undefined` | Query, Optional | Number of results to return<br><br>**Default**: `100` |
+| `offset` | `number \| undefined` | Query, Optional | Number of results to skip<br><br>**Default**: `0` |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
 
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`M200OKFlightSchedules`](../../doc/models/m200-ok-flight-schedules.md).
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `result` property of this instance returns the response data which is of type [`FlightScheduleResponse`](../../doc/models/flight-schedule-response.md).
 
 ## Example Usage
 
 ```ts
-const iataCode = 'JFK';
+const iataCode = 'iata_code4';
 
-const type = 'departure';
+const type = TypeEnum.Departure;
+
+const limit = 100;
+
+const offset = 0;
 
 try {
-  const { result, ...httpResponse } = await flightSchedulesController.flightSchedules(
+  const { result, ...httpResponse } = await flightSchedulesController.getFlightSchedules(
     iataCode,
-    type
+    type,
+    limit,
+    offset
   );
   // Get more response info...
   // const { statusCode, headers } = httpResponse;
@@ -52,4 +64,11 @@ try {
   }
 }
 ```
+
+## Errors
+
+| HTTP Status Code | Error Description | Exception Class |
+|  --- | --- | --- |
+| 400 | Bad request | [`ErrorResponseError`](../../doc/models/error-response-error.md) |
+| 401 | Unauthorized | [`ErrorResponseError`](../../doc/models/error-response-error.md) |
 

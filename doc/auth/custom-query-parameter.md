@@ -3,13 +3,13 @@
 
 
 
-Documentation for accessing and setting credentials for apiKey.
+Documentation for accessing and setting credentials for ApiKeyAuth.
 
 ## Auth Credentials
 
 | Name | Type | Description | Setter |
 |  --- | --- | --- | --- |
-| access_key | `string` | - | `accessKey` |
+| access_key | `string` | Your AviationStack API access key | `accessKey` |
 
 
 
@@ -22,7 +22,7 @@ Documentation for accessing and setting credentials for apiKey.
 You must provide credentials in the client as shown in the following code snippet.
 
 ```ts
-import { Client } from 'aviation-stack-sdk';
+import { Client } from 'aviationstack-serversdk';
 
 const client = new Client({
   customQueryAuthenticationCredentials: {

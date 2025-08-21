@@ -7,12 +7,12 @@
 import {
   compositeAuthenticationProvider,
   customQueryAuthenticationProvider,
-} from './authentication';
-import { Configuration } from './configuration';
+} from './authentication.js';
+import { Configuration } from './configuration.js';
 
 export function createAuthProviderFromConfig(config: Partial<Configuration>) {
   const authConfig = {
-    apiKey:
+    apiKeyAuth:
       config.customQueryAuthenticationCredentials &&
       customQueryAuthenticationProvider(
         config.customQueryAuthenticationCredentials
